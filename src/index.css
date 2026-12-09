@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-rausch: #ff385c;
+  --color-rausch-600: #e00b41;
+  --color-hof: #222222;
+  --color-foggy: #6a6a6a;
+  --color-grey-500: #c1c1c1;
+  --color-bebe: #ebebeb;
+  --color-deco: #dddddd;
+  --color-faint: #f7f7f7;
+  --color-white: #ffffff;
+  --shadow-subtle: rgba(0, 0, 0, 0.02) 0px 0px 0px 1px, rgba(0, 0, 0, 0.04) 0px 2px 6px 0px,
+    rgba(0, 0, 0, 0.1) 0px 4px 8px 0px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', Inter, system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'salt' on;
+  }
+
+  body {
+    background-color: #f7f7f7;
+    color: #222222;
+    font-size: 14px;
+    line-height: 1.43;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shimmer skeleton effect for lazy-loaded property images */
+.shimmer-bg {
+  background: linear-gradient(90deg, #dddddd 25%, #ebebeb 50%, #dddddd 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Custom Leaflet price pill markers in Airbnb Hof & Rausch */
+.propvault-price-marker {
+  background: transparent;
+  border: none;
+}
+
+.propvault-price-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  border-radius: 9999px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background-color: #ffffff;
+  color: #222222;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.propvault-price-pill:hover,
+.propvault-price-pill.active {
+  background-color: #222222;
+  color: #ffffff;
+  transform: scale(1.08);
+  z-index: 1000;
+}
+
+.propvault-price-pill.commercial {
+  background-color: #222222;
+  color: #ffffff;
+}
+
+.propvault-price-pill.commercial:hover,
+.propvault-price-pill.commercial.active {
+  background-color: #ff385c;
+  color: #ffffff;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22) !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: 248px !important;
+}
+
+/* Hide scrollbars cleanly for horizontal scroll rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth Airbnb-harmonious animated hero gradient canvas */
+.hero-gradient-animated {
+  background: linear-gradient(
+    120deg,
+    #ffffff 0%,
+    #fff5f7 26%,
+    #f7f7f7 52%,
+    #fff1f3 76%,
+    #ffffff 100%
+  );
+  background-size: 260% 260%;
+  animation: heroGradientFlow 14s ease-in-out infinite;
+}
+
+.hero-orb-1 {
+  background: radial-gradient(circle, rgba(255, 56, 92, 0.14) 0%, rgba(255, 56, 92, 0) 70%);
+  animation: heroOrbFloat1 16s ease-in-out infinite;
+}
+
+.hero-orb-2 {
+  background: radial-gradient(circle, rgba(255, 168, 130, 0.16) 0%, rgba(255, 168, 130, 0) 70%);
+  animation: heroOrbFloat2 20s ease-in-out infinite;
+}
+
+@keyframes heroGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes heroOrbFloat1 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(60px, 24px, 0) scale(1.12);
+  }
+}
+
+@keyframes heroOrbFloat2 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-55px, -20px, 0) scale(1.1);
+  }
+}
